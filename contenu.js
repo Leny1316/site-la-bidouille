@@ -29,7 +29,7 @@ window.LB_CONTENT = {
       "title": "Windows 1.01 à 3.11 pour VirtualBox",
       "category": "système d'exploitation",
       "description": "Un seul installateur pour ajouter 12 machines virtuelles à VirtualBox. Installe VirtualBox avant de lancer le fichier EXE. Pour retirer le pack, ouvre Applications installées dans les paramètres Windows et choisis Désinstaller.",
-      "fileUrl": "",
+      "fileUrl": "https://mega.nz/file/XxxTnLzS#M_jwJzLrLsYhhSmMXHKkNwxWKNN7_qVITjykonDw9bQ",
       "image": "https://www.repstatic.it/content/nazionale/img/2015/11/19/155754535-4a8c8a8d-b508-4086-8fd3-8b348670a483.jpg",
       "version": "3.2",
       "size": "136 Mo"
