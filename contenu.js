@@ -33,6 +33,15 @@ window.LB_CONTENT = {
       "image": "assets/1797438532605-images.png",
       "version": "3.2",
       "size": "136 Mo"
+    },
+    {
+      "title": "Oracle VirtualBox",
+      "category": "Virtualisation",
+      "description": "VirtualBox est un logiciel gratuit qui permet de créer et d'utiliser des machines virtuelles directement sur ton ordinateur. Idéal pour redécouvrir les anciennes versions de Windows, tester Linux ou faire fonctionner d'anciens logiciels sans modifier ton système principal. Il est indispensable pour utiliser les packs de machines virtuelles proposés sur La Bidouille.",
+      "fileUrl": "https://download.virtualbox.org/virtualbox/",
+      "image": "assets/1797438969423-telecharge.png",
+      "version": "7.2.24",
+      "size": "170 Mo"
     }
   ],
   "gallery": [
