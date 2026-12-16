@@ -22,7 +22,7 @@ window.LB_CONTENT = {
       "description": "émulateur retrobat Windows mac et linux que j'utilise personnellement et qui et très bien",
       "fileUrl": "https://github.com/RetroBat-Official/retrobat/releases",
       "image": "https://www.retrobat.org/wp-content/uploads/2026/03/image-768x431.webp",
-      "version": "V8.2",
+      "version": "",
       "size": "8go"
     },
     {
