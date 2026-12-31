@@ -1,25 +1,47 @@
 {
   "channelId": "UCu2ViJ2H7FJt3oF8HG8Os0Q",
-  "checkedAt": null,
+  "checkedAt": "2026-12-31T20:15:33.756153+00:00",
   "videos": [
     {
       "id": "Tmxz1ckdBas",
       "title": "Windows en boîte, Apple Lisa et vieux PC au musée de Londres 💾 #shorts",
+      "published": "2026-12-27T20:10:55+00:00",
       "kind": "short"
+    },
+    {
+      "id": "q8l0fQG1Xzc",
+      "title": "Installer Windows 95, 98 et Me sur VirtualBox facilement ! | Pack Win9x – TUTO V2",
+      "published": "2026-12-25T11:02:49+00:00",
+      "kind": "video"
     },
     {
       "id": "yoMW2ccaw7Y",
       "title": "tdah rétro",
+      "published": "2026-12-24T09:38:06+00:00",
       "kind": "short"
+    },
+    {
+      "id": "Xi9_mnNZllA",
+      "title": "installer Windows 1.01 à 3.11 for Workgroups sur VirtualBox – Pack Rétro | TUTO V2 FR",
+      "published": "2026-12-20T08:40:26+00:00",
+      "kind": "video"
     },
     {
       "id": "f0jh-bE2l_4",
       "title": "tuto nettoyage manette NES",
+      "published": "2026-12-13T15:39:29+00:00",
+      "kind": "video"
+    },
+    {
+      "id": "CdpTu0MoWsU",
+      "title": "tuto installation pack Windows 95 à ME",
+      "published": "2026-12-13T15:13:00+00:00",
       "kind": "video"
     },
     {
       "id": "9K7JJ0sPX0A",
       "title": "tuto installation pack windows 1.01 a 3.11",
+      "published": "2026-12-13T14:30:14+00:00",
       "kind": "video"
     }
   ]
