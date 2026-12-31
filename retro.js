@@ -64,7 +64,23 @@
     if (!context) return;
     if (context.state === "suspended") context.resume().catch(() => {});
 
-    if (name === "start") {
+    if (name === "key" || name === "click" || name === "space") {
+      const length = name === "space" ? .065 : .032;
+      const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * length), context.sampleRate);
+      const samples = buffer.getChannelData(0);
+      const pitch = name === "click" ? 2800 : name === "space" ? 270 : 650 + Math.random() * 160;
+      for (let i = 0; i < samples.length; i++) {
+        const t = i / context.sampleRate;
+        samples[i] = (.055 * (Math.random() - .5) + .032 * Math.sin(2 * Math.PI * pitch * t)) * Math.exp(-6 * t / length);
+      }
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.start();
+    } else if (name === "close") {
+      playTone(370, .07, .018, 0, "triangle");
+      playTone(220, .09, .016, .04, "triangle");
+    } else if (name === "start") {
       playTone(261.6, .11, .022, 0, "triangle");
       playTone(392, .13, .022, .09, "triangle");
       playTone(523.3, .19, .026, .18, "triangle");
@@ -134,6 +150,7 @@
     if (!layer) return;
     const observer = new MutationObserver((mutations) => {
       mutations.forEach((mutation) => {
+        if ([...mutation.removedNodes].some(node => node.matches?.(".lb-window"))) playSound("close");
         mutation.addedNodes.forEach((node) => {
           if (!(node instanceof HTMLElement) || !node.matches(".lb-window")) return;
           node.classList.add("lb-retro-spawn");
@@ -154,6 +171,7 @@
     }, { passive: true });
 
     document.addEventListener("keydown", (event) => {
+      if (!event.repeat && event.target.matches("input,textarea") && (event.key.length === 1 || ["Backspace","Enter"].includes(event.key))) playSound(event.key === " " ? "space" : "key");
       if (event.repeat || !["Enter", " "].includes(event.key)) return;
       if (event.target.closest("button, [role='button'], input[type='checkbox'], input[type='radio'], a[href]")) {
         playSound("click");

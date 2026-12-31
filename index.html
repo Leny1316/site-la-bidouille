@@ -8,7 +8,7 @@
   <title>LA BIDOUILLE OS</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="retro.css">
-</head>
+<link rel="stylesheet" href="profil.css"></head>
 <body class="lb-standalone lb-booting">
   <section id="lb-boot" class="lb-boot" aria-label="Démarrage de La Bidouille OS" aria-live="polite">
     <div class="lb-boot-noise" aria-hidden="true"></div>
@@ -55,7 +55,7 @@
 
         <div id="lb-task-buttons" class="lb-task-buttons" aria-label="Fenêtres ouvertes"></div>
 
-        <div id="lb-system-tray" class="lb-system-tray lb-bevel-sunken">
+        <button type="button" class="lb-bevel-raised" id="profil" title="Mon profil">Profil</button><div id="lb-system-tray" class="lb-system-tray lb-bevel-sunken">
           <button
             id="lb-volume-button"
             class="lb-tray-button"
@@ -82,5 +82,30 @@
   <script src="contenu.js"></script>
   <script src="app.js"></script>
   <script src="retro.js"></script>
-</body>
+<dialog id="compte" aria-labelledby="titre-profil">
+  <form id="fiche">
+    <header><span>LA BIDOUILLE OS &nbsp; / &nbsp; 4.0.2</span><button type="button" id="fermer" aria-label="Fermer">×</button></header>
+    <section>
+      <img src="assets/logo-la-bidouille.png" width="70" height="70" alt="">
+      <h2 id="titre-profil">Bienvenue à l’atelier !</h2>
+      <p id="aide">Personnalise ton bureau ou entre directement en invité.</p>
+      <p>Le nom et le prénom sont facultatifs. Tu peux utiliser un pseudo.</p><nav class="lb-legal" aria-label="Informations légales"><a target="_blank" rel="noopener noreferrer" href="confidentialite.html">Politique de confidentialité</a> · <a target="_blank" rel="noopener noreferrer" href="conditions-utilisation.html">Conditions d’utilisation</a></nav><div class="noms">
+        <label>Prénom<input name="prenom" maxlength="35" autocomplete="given-name"></label>
+        <label>Nom<input name="nom" maxlength="45" autocomplete="family-name"></label>
+      </div>
+      <button class="principal" type="submit">Enregistrer sur cet appareil</button>
+      <button type="button" id="invite">Continuer en invité</button>
+      <fieldset id="cloud" hidden>
+        <legend>Synchroniser mon profil</legend>
+        <button type="button" id="google">Continuer avec Google</button>
+        <label>Adresse e-mail<input id="courriel" type="email" autocomplete="email"></label>
+        <button type="button" id="mail">Recevoir un lien de connexion</button>
+      </fieldset>
+      <button type="button" id="sortir" hidden>Se déconnecter</button>
+      <p id="etat" role="status"></p>
+    </section>
+  </form>
+</dialog>
+<script src="connexion.js"></script><script src="profil.js"></script></body>
 </html>
+

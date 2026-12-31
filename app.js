@@ -79,16 +79,16 @@
     },
     {
       id: "tutoriels",
-      title: "Tutoriels",
+      title: "Vidéos",
       icon: "book",
       width: 860,
       height: 590,
       desktop: true,
       address: "La Bidouille OS \\ Tutoriels",
-      status: `${lbContent.videos?.tutoriels?.length || 0} vidéo(s)`,
+      status: "La Bidouille sur YouTube",
       view: "videos",
       videoGroup: "tutoriels",
-      intro: "Les tutoriels vidéo de Leny. Chaque vignette peut lire YouTube directement dans La Bidouille OS."
+      intro: "Les dernières vidéos de la chaîne. Ouvre la playlist dans le lecteur pour choisir un épisode."
     },
     {
       id: "emulation",
@@ -248,7 +248,7 @@
       height: 520,
       desktop: true,
       address: "La Bidouille OS \\ À propos",
-      status: "Version 3.1 — Édition rétro",
+      status: "Version 4.0.2 — Édition rétro",
       view: "about"
     },
     {
@@ -541,13 +541,14 @@
       </div>`;
   }
 
+  const lbChannel = "<div class=\"latest\"><iframe title=\"Dernières vidéos de La Bidouille\" src=\"https://www.youtube-nocookie.com/embed/videoseries?list=UUu2ViJ2H7FJt3oF8HG8Os0Q\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe><a target=\"_blank\" rel=\"noopener\" href=\"https://www.youtube.com/channel/UCu2ViJ2H7FJt3oF8HG8Os0Q/videos\">Toutes les vidéos sur YouTube ↗</a></div>";
   function lbRenderVideos(app) {
     const group = app.videoGroup || "tutoriels";
     const videos = lbContent.videos?.[group] || [];
-    if (!videos.length) {
+    if (!videos.length && group !== "tutoriels") {
       return `
         <div class="lb-details-view">
-          <h1>${lbEscapeHtml(app.title)} vidéo</h1>
+          <h1>${lbEscapeHtml(app.title)}</h1>
           <p>${lbEscapeHtml(app.intro || "")}</p>
           ${lbRenderManagedEmpty(
             "Aucune vidéo pour le moment",
@@ -558,9 +559,9 @@
 
     return `
       <div class="lb-details-view">
-        <h1>${lbEscapeHtml(app.title)} vidéo</h1>
+        <h1>${lbEscapeHtml(app.title)}</h1>
         <p>${lbEscapeHtml(app.intro || "")}</p>
-        <div class="lb-video-grid">
+        ${group === "tutoriels" ? lbChannel : ""}<div class="lb-video-grid">
           ${videos.map((video, index) => {
             const youtubeId = lbGetYouTubeId(video.youtubeUrl);
             const thumbnail = video.image || (youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : "");
@@ -647,7 +648,7 @@
                   ${item.version ? `<span class="lb-tag">Version ${lbEscapeHtml(item.version)}</span>` : ""}
                   ${item.size ? `<span class="lb-tag">${lbEscapeHtml(item.size)}</span>` : ""}
                 </div>
-                <div class="lb-download-action">
+                <div class="lb-download-action" data-file="${lbEscapeHtml(JSON.stringify([item.title, item.version || "", item.fileUrl]))}">
                   ${url
                     ? `<a class="lb-classic-button lb-link-button" href="${lbEscapeHtml(url)}"${downloadAttr} target="_blank" rel="noopener noreferrer">Télécharger</a>`
                     : `<button class="lb-classic-button" type="button" disabled>Lien à ajouter</button>`}
@@ -897,7 +898,7 @@
           ${lbRenderMediaImage(profileImage, `Logo de La Bidouille par ${author}`, "LA BIDOUILLE")}
           <div>
             <h1>LA BIDOUILLE OS</h1>
-            <p><strong>Version 2.0 — Édition Atelier de ${lbEscapeHtml(author)}</strong></p>
+            <p><strong>Version 4.0.2 — Édition Atelier de ${lbEscapeHtml(author)}</strong></p>
             <p>${lbEscapeHtml(lbContent.site?.bio || `Moi, c'est ${author}, fan de rétro-informatique et de bidouille.`)}</p>
           </div>
         </div>
@@ -924,7 +925,7 @@
             </p>
           </article>
         </div>
-        <h2>À propos de cette interface</h2>
+        <nav class="lb-legal" aria-label="Informations légales"><a target="_blank" rel="noopener noreferrer" href="confidentialite.html">Politique de confidentialité</a> · <a target="_blank" rel="noopener noreferrer" href="conditions-utilisation.html">Conditions d’utilisation</a></nav><h2>À propos de cette interface</h2>
         <p>Les fenêtres peuvent être déplacées, réduites, agrandies et restaurées depuis la barre des tâches. Un même raccourci ne crée jamais deux fois la même fenêtre.</p>
       </div>`;
   }
@@ -2068,6 +2069,7 @@
   }
 
   function lbHandleKeyDown(event) {
+    if (document.querySelector("#compte[open]")) return;
     if (event.key === "Escape") {
       if (lbState.dialog) {
         lbCloseDialog("cancel");

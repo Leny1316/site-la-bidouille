@@ -1,0 +1,39 @@
+#profil {
+  height: 31px; max-width: min(22vw, 155px); padding: 0 10px;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font: bold 13px Tahoma, sans-serif; background: #d4d0c8; color: #10244c;
+}
+#compte {
+  width: min(420px, 94vw); max-height: 92dvh; margin: auto;
+  padding: 4px; background: #dcdcd7; color: #132745;
+  font: 14px/1.45 Tahoma, Arial, sans-serif;
+  border: 2px outset white; box-shadow: 7px 8px 0 #04183466;
+}
+#compte::backdrop { background: #061c36a8; backdrop-filter: blur(3px); }
+#compte header {
+  display:flex; align-items:center; justify-content:space-between;
+  background: linear-gradient(90deg,#082876,#2461b9); color:white;
+  font: bold 12px monospace; letter-spacing: 1px; padding: 4px 5px 4px 10px;
+}
+#compte section { padding: 20px; }
+#compte img { float: right; object-fit:contain; margin: 0 0 12px 12px; }
+#compte h2 { font-size: 23px; margin: 0 0 6px; letter-spacing: -.8px; }
+#compte p { margin: 4px 0 16px; }
+#compte .noms { clear:both; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+#compte label { display:block; min-width:0; font-weight:bold; margin-top:8px; }
+#compte input { width:100%; box-sizing:border-box; margin-top:4px; padding:8px; border:2px inset #eee; color:#142747; background:white; font-size:16px; }
+#compte button { cursor:pointer; padding:8px; width:100%; margin-top:10px; font:bold 14px Tahoma,sans-serif; border:2px outset white; background:#ddd; color:#152436; }
+#compte button:active { border-style:inset; }
+#compte #fermer { width:24px; padding:1px; margin:0; }
+#compte .principal { background:#143f92; color:white; margin-top:18px; }
+#compte fieldset { margin:16px 0 0; border:1px solid #939da9; }
+#compte #etat:empty { display:none; }
+#compte [hidden] { display:none; }
+#lb-os .lb-download-action { display:flex; flex-direction:column; gap:8px; }
+#lb-os .lb-download-action label { cursor:pointer; font: 12px Tahoma,sans-serif; white-space:nowrap; }
+#lb-os .lb-download-action label:has(:checked) { color:#006838; font-weight:bold; }
+#lb-os .lb-download-action input { accent-color:#007442; vertical-align:middle; }
+.latest { margin:12px 0 20px; }
+.latest iframe { display:block; width:100%; aspect-ratio:16/9; border:2px inset #ddd; background:#111; }
+.latest a { display:inline-block; margin-top:10px; color:#083e94; font-weight:bold; }
+.lb-legal{padding:9px 5px;text-align:center;line-height:1.65;font: bold 13px/1.65 Tahoma,Arial,sans-serif;background:#f7fbff;color:#203457;margin:8px 0}.lb-legal a{color:#073a90;text-decoration:underline;display:inline-block}.lb-legal a:focus-visible{outline:2px solid #a34a00}
