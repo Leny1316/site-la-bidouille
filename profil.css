@@ -37,3 +37,5 @@
 .latest iframe { display:block; width:100%; aspect-ratio:16/9; border:2px inset #ddd; background:#111; }
 .latest a { display:inline-block; margin-top:10px; color:#083e94; font-weight:bold; }
 .lb-legal{padding:9px 5px;text-align:center;line-height:1.65;font: bold 13px/1.65 Tahoma,Arial,sans-serif;background:#f7fbff;color:#203457;margin:8px 0}.lb-legal a{color:#073a90;text-decoration:underline;display:inline-block}.lb-legal a:focus-visible{outline:2px solid #a34a00}
+
+.lb-feed-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:12px 0;padding:10px;border:2px inset #fff;background:#e0e9f4;color:#163456}.lb-feed-toolbar small{display:block;font-size:12px;line-height:1.5}.lb-feed-toolbar .lb-card-actions{display:flex;flex-wrap:wrap;gap:6px;margin:0}.lb-video-grid .lb-media-card h2{overflow-wrap:anywhere}

@@ -1,5 +1,5 @@
 window.LB_CONTENT = {
-  "version": "4.0.2",
+  "version": "4.1.0",
   "site": {
     "wallpaper": "assets/fond-atelier.jpg",
     "contactEmail": "labidouille@atomicmail.io",

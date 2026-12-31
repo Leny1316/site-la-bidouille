@@ -88,7 +88,7 @@
       status: "La Bidouille sur YouTube",
       view: "videos",
       videoGroup: "tutoriels",
-      intro: "Les dernières vidéos de la chaîne. Ouvre la playlist dans le lecteur pour choisir un épisode."
+      intro: "Toutes les nouvelles vidéos de la chaîne apparaissent automatiquement. Clique sur une miniature pour regarder la vidéo."
     },
     {
       id: "emulation",
@@ -248,7 +248,7 @@
       height: 520,
       desktop: true,
       address: "La Bidouille OS \\ À propos",
-      status: "Version 4.0.2 — Édition rétro",
+      status: "Version 4.1.0 — Édition rétro",
       view: "about"
     },
     {
@@ -541,15 +541,93 @@
       </div>`;
   }
 
-  const lbChannel = "<div class=\"latest\"><iframe title=\"Dernières vidéos de La Bidouille\" src=\"https://www.youtube-nocookie.com/embed/videoseries?list=UUu2ViJ2H7FJt3oF8HG8Os0Q\" allowfullscreen referrerpolicy=\"strict-origin-when-cross-origin\"></iframe><a target=\"_blank\" rel=\"noopener\" href=\"https://www.youtube.com/channel/UCu2ViJ2H7FJt3oF8HG8Os0Q/videos\">Toutes les vidéos sur YouTube ↗</a></div>";
+  const lbFeedUrl = "https://raw.githubusercontent.com/Leny1316/site-la-bidouille/youtube-feed/videos.json";
+  const lbChannelUrl = "https://www.youtube.com/channel/UCu2ViJ2H7FJt3oF8HG8Os0Q/videos";
+  const lbVideoSeed = {"channelId":"UCu2ViJ2H7FJt3oF8HG8Os0Q","checkedAt":null,"videos":[{"id":"Tmxz1ckdBas","title":"Windows en boîte, Apple Lisa et vieux PC au musée de Londres 💾 #shorts","kind":"short"},{"id":"yoMW2ccaw7Y","title":"tdah rétro","kind":"short"},{"id":"f0jh-bE2l_4","title":"tuto nettoyage manette NES","kind":"video"},{"id":"9K7JJ0sPX0A","title":"tuto installation pack windows 1.01 a 3.11","kind":"video"}]};
+  const lbVideoCacheKey = "lb-os-youtube-catalog-v1";
+  let lbFeedData = lbVideoSeed;
+  let lbFeedState = "initial";
+  let lbFeedRequest = null;
+  let lbFeedLastAttempt = 0;
+  let lbFeedRenderKey = "";
+  function lbValidateFeed(data) {
+    if (!data || data.channelId !== "UCu2ViJ2H7FJt3oF8HG8Os0Q" || !Array.isArray(data.videos)) throw new Error("Catalogue non valide");
+    const seen = new Set();
+    const videos = data.videos.filter(v => {
+      if (!v || typeof v.id !== "string" || !/^[A-Za-z0-9_-]{11}$/.test(v.id) || typeof v.title !== "string" || !v.title.trim() || seen.has(v.id)) return false;
+      seen.add(v.id); return true;
+    }).map(v => ({id:v.id,title:v.title.slice(0,300),kind:v.kind === "short" ? "short" : "video",published:typeof v.published === "string" && Number.isFinite(Date.parse(v.published)) ? v.published : ""}));
+    videos.sort((a,b) => (b.published||"").localeCompare(a.published||""));
+    return {channelId:data.channelId,checkedAt:typeof data.checkedAt==="string"&&Number.isFinite(Date.parse(data.checkedAt))?data.checkedAt:null,videos};
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(lbVideoCacheKey)||"null");
+    if (saved) lbFeedData = lbValidateFeed(saved);
+  } catch {}
+  function lbVideosForGroup(group) {
+    const manual = lbContent.videos?.[group] || [];
+    const matching = lbFeedData.videos.filter(v => group==="tutoriels" ||
+      (group==="reparations" && /r[ée]par|restaur|nettoy|d[ée]mont/i.test(v.title)) ||
+      (group==="mods" && /\bmod(s|ding)?\b|customis|modifi/i.test(v.title)));
+    const videos = matching.map(v => ({
+      title:v.title, youtubeUrl:"https://www.youtube.com/watch?v="+v.id,
+      image:"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg",
+      published:v.published ? new Date(v.published).toLocaleDateString("fr-FR") : "",
+      duration:v.kind==="short"?"Short":"Vidéo YouTube", feedId:v.id
+    }));
+    const ids = new Set(videos.map(v=>v.feedId));
+    return videos.concat(manual.filter(v=>!ids.has(lbGetYouTubeId(v.youtubeUrl))));
+  }
+  function lbFeedStatusMarkup() {
+    const when = lbFeedData.checkedAt ? new Date(lbFeedData.checkedAt).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}) : "";
+    const old = lbFeedData.checkedAt && Date.now()-Date.parse(lbFeedData.checkedAt)>48*3600000;
+    const message = lbFeedState==="loading" ? "Vérification du catalogue…" :
+      lbFeedState==="error" ? "Synchronisation indisponible. Dernière liste conservée." :
+      old ? "Le catalogue n’a pas été vérifié récemment." :
+      when ? "Dernière vérification : "+when :
+      "Première synchronisation en attente.";
+    return '<div class="lb-feed-toolbar"><div><strong>'+lbFeedData.videos.length+' vidéo(s) de la chaîne</strong><small role="status">'+lbEscapeHtml(message)+'</small></div><div class="lb-card-actions"><button class="lb-classic-button" type="button" data-lb-feed-refresh '+(lbFeedState==="loading"?'disabled':'')+'>Actualiser</button><a class="lb-classic-button lb-link-button" href="'+lbChannelUrl+'" target="_blank" rel="noopener noreferrer">Chaîne YouTube ↗</a></div></div>';
+  }
+  function lbRefreshVideoWindows() {
+    const key=JSON.stringify([lbFeedData,lbFeedState]);
+    if(key===lbFeedRenderKey)return;
+    lbFeedRenderKey=key;
+    for(const [id,record] of lbState.windows) {
+      if(record.app.view!=="videos"||record.closing)continue;
+      const body=record.element.querySelector(".lb-window-body");
+      const scroll=body?.scrollTop||0;
+      lbRefreshWindow(id);
+      if(body)body.scrollTop=scroll;
+    }
+  }
+  function lbSyncVideos(force=false) {
+    if (lbFeedRequest) return lbFeedRequest;
+    if (!force && Date.now()-lbFeedLastAttempt<120000) return Promise.resolve();
+    lbFeedLastAttempt=Date.now();
+    lbFeedState="loading"; lbRefreshVideoWindows();
+    lbFeedRequest=(async()=>{
+      try {
+        const response=await fetch(lbFeedUrl+"?v="+Math.floor(Date.now()/120000),{cache:"no-store",signal:AbortSignal.timeout(12000)});
+        if(!response.ok)throw new Error("HTTP "+response.status);
+        const next=lbValidateFeed(await response.json());
+        if (!next.videos.length && lbFeedData.videos.length) throw new Error("Catalogue vide");
+        lbFeedData=next;
+        try{localStorage.setItem(lbVideoCacheKey,JSON.stringify(next));}catch{}
+        lbFeedState="ready";
+      } catch {lbFeedState="error";}
+      finally{lbFeedRequest=null;lbRefreshVideoWindows();}
+    })();
+    return lbFeedRequest;
+  }
   function lbRenderVideos(app) {
     const group = app.videoGroup || "tutoriels";
-    const videos = lbContent.videos?.[group] || [];
-    if (!videos.length && group !== "tutoriels") {
+    const videos = lbVideosForGroup(group);
+    if (!videos.length) {
       return `
         <div class="lb-details-view">
           <h1>${lbEscapeHtml(app.title)}</h1>
           <p>${lbEscapeHtml(app.intro || "")}</p>
+          ${lbFeedStatusMarkup()}
           ${lbRenderManagedEmpty(
             "Aucune vidéo pour le moment",
             "Leny prépare de nouvelles vidéos. Elles apparaîtront bientôt dans cette rubrique."
@@ -561,7 +639,7 @@
       <div class="lb-details-view">
         <h1>${lbEscapeHtml(app.title)}</h1>
         <p>${lbEscapeHtml(app.intro || "")}</p>
-        ${group === "tutoriels" ? lbChannel : ""}<div class="lb-video-grid">
+        ${lbFeedStatusMarkup()}<div class="lb-video-grid">
           ${videos.map((video, index) => {
             const youtubeId = lbGetYouTubeId(video.youtubeUrl);
             const thumbnail = video.image || (youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg` : "");
@@ -604,7 +682,7 @@
           ${externalUrl ? `<a class="lb-classic-button lb-link-button" href="${lbEscapeHtml(externalUrl)}" target="_blank" rel="noopener noreferrer">Ouvrir sur YouTube ↗</a>` : ""}
         </div>
         ${youtubeId
-          ? `<div class="lb-iframe-frame lb-video-player"><iframe src="https://www.youtube-nocookie.com/embed/${lbEscapeHtml(youtubeId)}?rel=0" title="${lbEscapeHtml(video.title || "Vidéo YouTube")}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
+          ? `<div class="lb-iframe-frame lb-video-player"><iframe src="https://www.youtube-nocookie.com/embed/${lbEscapeHtml(youtubeId)}?rel=0&autoplay=1" title="${lbEscapeHtml(video.title || "Vidéo YouTube")}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`
           : `<div class="lb-info-panel">Cette vidéo ne peut pas être lue dans la fenêtre. Utilise le bouton d'ouverture externe.</div>`}
       </div>`;
   }
@@ -898,7 +976,7 @@
           ${lbRenderMediaImage(profileImage, `Logo de La Bidouille par ${author}`, "LA BIDOUILLE")}
           <div>
             <h1>LA BIDOUILLE OS</h1>
-            <p><strong>Version 4.0.2 — Édition Atelier de ${lbEscapeHtml(author)}</strong></p>
+            <p><strong>Version 4.1.0 — Édition Atelier de ${lbEscapeHtml(author)}</strong></p>
             <p>${lbEscapeHtml(lbContent.site?.bio || `Moi, c'est ${author}, fan de rétro-informatique et de bidouille.`)}</p>
           </div>
         </div>
@@ -1134,6 +1212,7 @@
       return null;
     }
 
+    if(app.view==="videos") queueMicrotask(()=>lbSyncVideos());
     const existing = lbState.windows.get(appId);
     if (existing) {
       if (existing.closing) {
@@ -1652,7 +1731,7 @@
           ? lbApps.filter((app) => {
               if (["lecteur-video", "fiche-console", "lecteur-jeu"].includes(app.id)) return false;
               let managedCorpus = "";
-              if (app.videoGroup) managedCorpus = JSON.stringify(lbContent.videos?.[app.videoGroup] || []);
+              if (app.videoGroup) managedCorpus = JSON.stringify(lbVideosForGroup(app.videoGroup));
               if (app.view === "downloads") managedCorpus = JSON.stringify(lbFilteredDownloads(app));
               if (app.view === "gallery") managedCorpus = JSON.stringify(lbContent.gallery || []);
               if (app.view === "games") managedCorpus = JSON.stringify(lbContent.games || []);
@@ -1976,10 +2055,11 @@
       return;
     }
 
+    if (event.target.closest("[data-lb-feed-refresh]")) { lbSyncVideos(true); return; }
     const videoButton = event.target.closest("[data-lb-video-index]");
     if (videoButton) {
       const group = videoButton.dataset.lbVideoGroup;
-      const video = lbContent.videos?.[group]?.[Number(videoButton.dataset.lbVideoIndex)];
+      const video = lbVideosForGroup(group)[Number(videoButton.dataset.lbVideoIndex)];
       if (!video) return;
       lbState.currentVideo = video;
       lbOpenRuntimeWindow("lecteur-video", video.title || "Lecteur vidéo");
@@ -2189,6 +2269,8 @@
     document.addEventListener("keydown", lbHandleKeyDown);
     window.addEventListener("resize", lbHandleResize, { passive: true });
     window.setInterval(lbUpdateClock, 1000);
+    window.setInterval(()=>{if(!document.hidden && [...lbState.windows.values()].some(r=>r.app.view==="videos"&&!r.minimized&&!r.closing))lbSyncVideos();},120000);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden&&[...lbState.windows.values()].some(r=>r.app.view==="videos"))lbSyncVideos();});
 
     window.LABidouilleOS = Object.freeze({
       openWindow: lbOpenWindow,
