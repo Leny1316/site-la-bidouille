@@ -37,11 +37,11 @@ jobs:
           for endpoint in ['https://www.youtube.com/feeds/videos.xml?channel_id=', 'https://www.youtube.com/xml/feeds/videos.xml?channel_id=']:
               try:
                   root=ET.fromstring(request(endpoint+channel, {'User-Agent':'Mozilla/5.0', 'Accept':'application/atom+xml'}))
-                  if root.findtext('yt:channelId',namespaces=ns) != channel: raise ValueError('Flux incorrect')
+                  if root.tag != '{http://www.w3.org/2005/Atom}feed' or not root.findall('a:entry',ns): raise ValueError('Flux Atom incorrect ou vide')
                   break
               except Exception as e:
                   root=None
-                  print('Lecture du flux indisponible:',type(e).__name__)
+                  print('Lecture du flux indisponible:',type(e).__name__,str(e)[:160])
           if root is None: raise SystemExit('Flux inaccessible. Catalogue precedent conserve.')
           videos=[]
           seen=set()
@@ -49,7 +49,7 @@ jobs:
           for entry in root.findall('a:entry',ns):
               vid=entry.findtext('yt:videoId',namespaces=ns)
               if not vid or not re.fullmatch(r'[A-Za-z0-9_-]{11}',vid) or vid in seen: continue
-              if entry.findtext('yt:channelId',namespaces=ns)!=channel: continue
+              if entry.findtext('yt:channelId',namespaces=ns) not in (channel,channel[2:]): continue
               title=entry.findtext('a:title',default='',namespaces=ns).strip()
               published=entry.findtext('a:published',default='',namespaces=ns)
               if not title or not published: continue
