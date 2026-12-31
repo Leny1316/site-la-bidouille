@@ -74,7 +74,7 @@ window.LB_CONTENT = {
       "title": "Ping 95",
       "description": "Un jeu de raquettes original créé pour La Bidouille OS. Joue au clavier ou avec les commandes tactiles et marque 7 points avant l'ordinateur.",
       "url": "jeux/ping-95/index.html",
-      "image": "assets/Capture d-écran 2026-08-09 201249.png",
+      "image": "assets/jeu-ping-95.png",
       "mode": "embed",
       "ready": true
     },
@@ -82,7 +82,7 @@ window.LB_CONTENT = {
       "title": "PAC-MAN — Google Doodle officiel",
       "description": "La version jouable officielle créée par Google avec l'autorisation de Bandai Namco pour les 30 ans de PAC-MAN. Elle s'ouvre sur le site officiel de Google Doodles.",
       "url": "https://www.google.com/logos/2010/pacman10-i.html",
-      "image": "assets/Capture d-écran 2026-08-09 201849.png",
+      "image": "assets/jeu-pacman-google.png",
       "mode": "external",
       "ready": true
     }
