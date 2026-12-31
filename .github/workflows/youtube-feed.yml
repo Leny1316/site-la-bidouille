@@ -1,0 +1,75 @@
+name: Synchroniser les videos YouTube
+on:
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/youtube-feed.yml']
+permissions:
+  contents: write
+concurrency:
+  group: labidouille-youtube-feed
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Lire le flux officiel et publier le catalogue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, urllib.request, urllib.error, xml.etree.ElementTree as ET, re, time
+          from datetime import datetime, timezone
+          channel = "UCu2ViJ2H7FJt3oF8HG8Os0Q"
+          ns = {"a":"http://www.w3.org/2005/Atom","yt":"http://www.youtube.com/xml/schemas/2015","m":"http://search.yahoo.com/mrss/"}
+          api = 'https://api.github.com/repos/' + os.environ['REPO'] + '/contents/videos.json'
+          headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'User-Agent':'LaBidouille-VideoSync', 'X-GitHub-Api-Version':'2022-11-28'}
+          def request(url, headers, data=None, method=None):
+              req=urllib.request.Request(url, headers=headers, data=data, method=method)
+              with urllib.request.urlopen(req,timeout=25) as r: return r.read()
+          prior = json.loads(request(api+'?ref=youtube-feed',headers))
+          old = json.loads(base64.b64decode(prior['content']))
+          root = None
+          for endpoint in ['https://www.youtube.com/feeds/videos.xml?channel_id=', 'https://www.youtube.com/xml/feeds/videos.xml?channel_id=']:
+              try:
+                  root=ET.fromstring(request(endpoint+channel, {'User-Agent':'Mozilla/5.0', 'Accept':'application/atom+xml'}))
+                  if root.findtext('yt:channelId',namespaces=ns) != channel: raise ValueError('Flux incorrect')
+                  break
+              except Exception as e:
+                  root=None
+                  print('Lecture du flux indisponible:',type(e).__name__)
+          if root is None: raise SystemExit('Flux inaccessible. Catalogue precedent conserve.')
+          videos=[]
+          seen=set()
+          known={v['id']:v for v in old.get('videos',[])}
+          for entry in root.findall('a:entry',ns):
+              vid=entry.findtext('yt:videoId',namespaces=ns)
+              if not vid or not re.fullmatch(r'[A-Za-z0-9_-]{11}',vid) or vid in seen: continue
+              if entry.findtext('yt:channelId',namespaces=ns)!=channel: continue
+              title=entry.findtext('a:title',default='',namespaces=ns).strip()
+              published=entry.findtext('a:published',default='',namespaces=ns)
+              if not title or not published: continue
+              link=entry.find('a:link[@rel="alternate"]',ns)
+              url=link.get('href','') if link is not None else ''
+              kind='short' if '/shorts/' in url or '#shorts' in title.lower() else known.get(vid,{}).get('kind','video')
+              videos.append({'id':vid,'title':title,'published':published,'kind':kind})
+              seen.add(vid)
+          if not videos: raise SystemExit('Flux vide ou inattendu. Catalogue precedent conserve.')
+          # Le flux contient les publications recentes. Conserver les plus anciennes deja connues hors de cette fenetre.
+          if len(videos)>=15:
+              oldest=min(v['published'] for v in videos)
+              videos.extend(v for v in old.get('videos',[]) if v['id'] not in seen and v.get('published','') < oldest)
+          videos.sort(key=lambda v:v.get('published',''),reverse=True)
+          new={'channelId':channel,'checkedAt':datetime.now(timezone.utc).isoformat(),'videos':videos}
+          # Eviter les commits repetitifs. Actualiser le controle au moins une fois par jour.
+          before=old.get('checkedAt') or ''
+          if old.get('videos')==videos and before[:10]==new['checkedAt'][:10]:
+              print('Aucune nouvelle video.'); raise SystemExit(0)
+          body=json.dumps({'message':'Synchroniser le catalogue YouTube','branch':'youtube-feed','sha':prior['sha'],'content':base64.b64encode(json.dumps(new,ensure_ascii=False,indent=2).encode()).decode()}).encode()
+          request(api,headers|{'Content-Type':'application/json'},body,'PUT')
+          print('Catalogue actualise:',len(videos),'videos')
+          PY
