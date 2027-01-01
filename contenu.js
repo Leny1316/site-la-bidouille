@@ -17,15 +17,6 @@ window.LB_CONTENT = {
   },
   "downloads": [
     {
-      "title": "Gestionnaire La Bidouille – Android",
-      "category": "Applications",
-      "description": "Importe les mises à jour .labidouille-update, modifie le contenu et publie le site sur GitHub depuis Android. Android 8 ou plus récent. La publication nécessite ton propre jeton GitHub.",
-      "fileUrl": "https://github.com/Leny1316/site-la-bidouille/raw/refs/heads/android-download/Gestionnaire-La-Bidouille-Android.apk",
-      "image": "assets/logo-la-bidouille.png",
-      "version": "Android 1.0",
-      "size": "3,15 Mo"
-    },
-    {
       "title": "retrobat",
       "category": "Émulation",
       "description": "émulateur retrobat Windows mac et linux que j'utilise personnellement et qui et très bien",
