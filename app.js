@@ -20,6 +20,7 @@
 
   const LB_CONFIG = Object.freeze({
     wallpaperUrl: lbContent.site?.wallpaper || "assets/fond-atelier.jpg",
+    portraitWallpaperUrl: lbContent.site?.wallpaperPortrait,
     mobileBreakpoint: 700,
     openingDuration: 170,
     closingDuration: 150
@@ -2205,6 +2206,10 @@
   function lbInitialize() {
     if (LB_CONFIG.wallpaperUrl) {
       lbDesktop.style.setProperty("--lb-wallpaper-image", `url(${JSON.stringify(LB_CONFIG.wallpaperUrl)})`);
+    }
+
+    if (LB_CONFIG.portraitWallpaperUrl) {
+      lbDesktop.style.setProperty("--lb-wallpaper-portrait", `url(${JSON.stringify(LB_CONFIG.portraitWallpaperUrl)})`);
     }
 
     lbState.settings.crtMode = lbGetStoredString("crt-mode", lbGetStoredBoolean("crt", true) ? "pixels" : "off");

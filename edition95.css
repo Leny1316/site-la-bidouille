@@ -58,41 +58,67 @@
 @media(max-width:330px){.lb-start-button{font-size:11px!important}.lb-windows-mark,.lb-windows-mark img{width:21px;height:21px;flex-basis:21px}.lb-system-tray{min-width:73px;padding:1px 3px}}
 @media(max-height:500px) and (max-width:700px){.lb-icon{height:69px}.lb-icon-graphic{width:32px;height:32px}}
 
-/* Le bas de l’établi reste visible au-dessus de la barre des tâches. */
+/* Le cadrage suit le format de la fenêtre, sans la barre des tâches. */
 #lb-desktop{background-image:none}
 #lb-desktop::before{
   content:"";
   position:absolute;
   inset:0 0 var(--lb-taskbar-height);
   pointer-events:none;
-  background:var(--lb-wallpaper-image) center bottom / cover no-repeat;
+  background-image:linear-gradient(90deg,#030d21bf,transparent min(420px,45%)),var(--lb-wallpaper-image);
+  background-position:53% 46%;
+  background-size:cover;
+  background-repeat:no-repeat;
 }
-@media(max-aspect-ratio:5/4){
-  #lb-desktop{background-color:#0a1322}
+@media(orientation:portrait){
   #lb-desktop::before{
-    /* Fondu vers la zone des icônes, en conservant le format de l’image. */
-    background-image:linear-gradient(#0a1322,transparent 34%),var(--lb-wallpaper-image);
-    background-position:69% bottom;
-    background-size:138% calc(138vw * 941 / 1672);
+    background-image:linear-gradient(90deg,#030d21ba,transparent 46%),var(--lb-wallpaper-portrait,var(--lb-wallpaper-image));
+    background-position:50% 46%;
   }
 }
-@media(min-aspect-ratio:7/4){
-  #lb-desktop{background-color:#080b13}
+.lb-icon-label{background:#07162eeb}
+.lb-icon-graphic{filter:drop-shadow(1px 2px 1px #000) drop-shadow(0 0 3px #010613)}
+@media(max-width:700px) and (orientation:portrait){
   #lb-desktop::before{
-    background-image:linear-gradient(90deg,#080b13,transparent 16%),var(--lb-wallpaper-image);
-    background-size:calc((100dvh - var(--lb-taskbar-height)) * 1672 / 941) 100%;
-    background-position:right bottom;
+    background-position:50% 12%;
+    background-image:linear-gradient(#030d21b8,#030d21a6 30%,transparent 48%),var(--lb-wallpaper-portrait,var(--lb-wallpaper-image));
   }
+  #lb-desktop-icons{gap:2px}
+  .lb-icon{height:clamp(54px,7dvh,76px);padding:1px}
+  .lb-icon-graphic,.lb-icon-graphic img{width:clamp(30px,4dvh,38px);height:clamp(30px,4dvh,38px)}
 }
-@media(max-width:700px) and (max-height:700px){
-  .lb-icon{height:64px;padding:1px}
-  .lb-icon-graphic,.lb-icon-graphic img{width:32px;height:32px}
+@media(max-width:479px) and (max-height:765px) and (orientation:portrait){
+  #lb-desktop-icons{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lb-icon{height:clamp(58px,8.5dvh,64px)}
+  .lb-icon-label{font-size:10px;padding:1px 2px}
+}
+@media(min-width:480px) and (max-width:700px) and (orientation:portrait){
+  #lb-desktop-icons{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .lb-icon{height:76px}
 }
 @media(max-height:500px) and (orientation:landscape){
-  #lb-desktop-icons{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;width:auto;gap:2px;overflow-y:auto;pointer-events:auto}
-  .lb-icon{height:clamp(54px,18dvh,72px);width:100%;padding:0}
-  .lb-icon-label{max-width:100%;font-size:11px;background:#102339cd}
-  .lb-icon-graphic,.lb-icon-graphic img{width:32px;height:32px}
+  #lb-desktop-icons{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-rows:none;
+    grid-auto-flow:row;
+    width:clamp(270px,37vw,360px);
+    gap:2px;
+    overflow-y:auto;
+    pointer-events:auto;
+  }
+  .lb-icon{height:clamp(52px,calc((100dvh - var(--lb-taskbar-height) - 30px) / 5),76px);width:100%;padding:0}
+  .lb-icon-label{max-width:100%;font-size:11px}
+  .lb-icon-graphic,.lb-icon-graphic img{width:30px;height:30px}
+}
+
+@media(max-width:700px) and (max-height:380px) and (orientation:landscape){
+  #lb-desktop-icons{width:auto;grid-template-columns:repeat(5,minmax(0,1fr))}
+  .lb-icon{height:clamp(52px,18dvh,64px)}
+  #lb-desktop::before{background-image:linear-gradient(#030d21ae,transparent 90%),var(--lb-wallpaper-image)}
+}
+@media(min-width:701px) and (min-height:720px){
+  #lb-desktop-icons{grid-template-rows:repeat(8,minmax(0,88px))}
+  .lb-icon{height:100%}
 }
 
 /* Vignettes des téléchargements */

@@ -1,7 +1,8 @@
 window.LB_CONTENT = {
   "version": "5.0.1",
   "site": {
-    "wallpaper": "assets/atelier-consoles-95.webp",
+    "wallpaper": "assets/grand-atelier-paysage.webp",
+    "wallpaperPortrait": "assets/grand-atelier-portrait.webp",
     "contactEmail": "labidouille@atomicmail.io",
     "authorName": "Leny",
     "profileImage": "assets/logo-la-bidouille.png",
