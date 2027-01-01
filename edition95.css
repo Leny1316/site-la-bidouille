@@ -36,7 +36,6 @@
 .lb-start-button{gap:5px}
 @media(max-width:700px){
   :root{--lb-taskbar-height:calc(86px + env(safe-area-inset-bottom,0px))}
-  #lb-desktop{background-position:58% center}
   #lb-desktop-icons{top:8px;bottom:calc(var(--lb-taskbar-height) + 6px);right:6px;left:6px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto}
   .lb-icon{height:76px;padding:4px 1px;touch-action:manipulation}
   .lb-icon-label{font-size:11px;background:#102339b9;padding:2px 4px;line-height:1.2}
@@ -58,3 +57,40 @@
 }
 @media(max-width:330px){.lb-start-button{font-size:11px!important}.lb-windows-mark,.lb-windows-mark img{width:21px;height:21px;flex-basis:21px}.lb-system-tray{min-width:73px;padding:1px 3px}}
 @media(max-height:500px) and (max-width:700px){.lb-icon{height:69px}.lb-icon-graphic{width:32px;height:32px}}
+
+/* Le bas de l’établi reste visible au-dessus de la barre des tâches. */
+#lb-desktop{background-image:none}
+#lb-desktop::before{
+  content:"";
+  position:absolute;
+  inset:0 0 var(--lb-taskbar-height);
+  pointer-events:none;
+  background:var(--lb-wallpaper-image) center bottom / cover no-repeat;
+}
+@media(max-aspect-ratio:5/4){
+  #lb-desktop{background-color:#0a1322}
+  #lb-desktop::before{
+    /* Fondu vers la zone des icônes, en conservant le format de l’image. */
+    background-image:linear-gradient(#0a1322,transparent 34%),var(--lb-wallpaper-image);
+    background-position:69% bottom;
+    background-size:138% calc(138vw * 941 / 1672);
+  }
+}
+@media(min-aspect-ratio:7/4){
+  #lb-desktop{background-color:#080b13}
+  #lb-desktop::before{
+    background-image:linear-gradient(90deg,#080b13,transparent 16%),var(--lb-wallpaper-image);
+    background-size:calc((100dvh - var(--lb-taskbar-height)) * 1672 / 941) 100%;
+    background-position:right bottom;
+  }
+}
+@media(max-width:700px) and (max-height:700px){
+  .lb-icon{height:64px;padding:1px}
+  .lb-icon-graphic,.lb-icon-graphic img{width:32px;height:32px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  #lb-desktop-icons{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row;width:auto;gap:2px;overflow-y:auto;pointer-events:auto}
+  .lb-icon{height:clamp(54px,18dvh,72px);width:100%;padding:0}
+  .lb-icon-label{max-width:100%;font-size:11px;background:#102339cd}
+  .lb-icon-graphic,.lb-icon-graphic img{width:32px;height:32px}
+}
