@@ -54,6 +54,7 @@ window.LB_CONTENT = {
     },
     {
       "title": "Windows 9x pour VirtualBox",
+      "image": "assets/win9x-virtualbox.webp",
       "category": "Système d’exploitation",
       "description": "Un seul installateur pour ajouter Windows 95, Windows 98 SE et Windows Me à VirtualBox. Installe VirtualBox, puis lance le fichier EXE. Les trois machines apparaissent automatiquement dans la liste de VirtualBox.",
       "fileUrl": "https://mega.nz/file/2oJWiQzK#L1Vvmm5VSG3b57jlggpWcMApiohtjXcl_hPQ9U0MYMs",
