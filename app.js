@@ -542,7 +542,14 @@
   }
 
   const lbFeedUrl = "https://raw.githubusercontent.com/Leny1316/site-la-bidouille/youtube-feed/videos.json";
-  const lbChannelUrl = "https://www.youtube.com/channel/UCu2ViJ2H7FJt3oF8HG8Os0Q/videos";
+  const lbChannelUrl = "https://www.youtube.com/channel/UCu2ViJ2H7FJt3oF8HG8Os0Q";
+  const lbSubscribeLink = `<a class="lb-subscribe" href="${lbChannelUrl}?sub_confirmation=1"
+    target="_blank" rel="noopener noreferrer"
+    aria-label="S’abonner à La Bidouille sur YouTube (nouvel onglet)" title="S’abonner à La Bidouille sur YouTube">
+    <svg aria-hidden="true" width="20" height="14" viewBox="0 0 20 14">
+      <rect width="20" height="14" rx="4" fill="white"/>
+      <path d="M8 3.5v7L14 7z" fill="#c60016"/>
+    </svg>S’abonner</a>`;
   const lbVideoSeed = {"channelId":"UCu2ViJ2H7FJt3oF8HG8Os0Q","checkedAt":null,"videos":[{"id":"Tmxz1ckdBas","title":"Windows en boîte, Apple Lisa et vieux PC au musée de Londres 💾 #shorts","kind":"short"},{"id":"yoMW2ccaw7Y","title":"tdah rétro","kind":"short"},{"id":"f0jh-bE2l_4","title":"tuto nettoyage manette NES","kind":"video"},{"id":"9K7JJ0sPX0A","title":"tuto installation pack windows 1.01 a 3.11","kind":"video"}]};
   const lbVideoCacheKey = "lb-os-youtube-catalog-v1";
   let lbFeedData = lbVideoSeed;
@@ -586,7 +593,14 @@
       old ? "Le catalogue n’a pas été vérifié récemment." :
       when ? "Dernière vérification : "+when :
       "Première synchronisation en attente.";
-    return '<div class="lb-feed-toolbar"><div><strong>'+lbFeedData.videos.length+' vidéo(s) de la chaîne</strong><small role="status">'+lbEscapeHtml(message)+'</small></div><div class="lb-card-actions"><button class="lb-classic-button" type="button" data-lb-feed-refresh '+(lbFeedState==="loading"?'disabled':'')+'>Actualiser</button><a class="lb-classic-button lb-link-button" href="'+lbChannelUrl+'" target="_blank" rel="noopener noreferrer">Chaîne YouTube ↗</a></div></div>';
+    return `<div class="lb-feed-toolbar">
+      <div><strong>${lbFeedData.videos.length} vidéo(s) de la chaîne</strong><small role="status">${lbEscapeHtml(message)}</small></div>
+      <div class="lb-card-actions">
+        ${lbSubscribeLink}
+        <a class="lb-classic-button lb-link-button" href="${lbChannelUrl}/videos" target="_blank" rel="noopener noreferrer">Chaîne YouTube ↗</a>
+        <button class="lb-classic-button" type="button" data-lb-feed-refresh ${lbFeedState === "loading" ? "disabled" : ""}>Actualiser</button>
+      </div>
+    </div>`;
   }
   function lbRefreshVideoWindows() {
     const key=JSON.stringify([lbFeedData,lbFeedState]);
@@ -2198,6 +2212,7 @@
     lbState.settings.reducedMotion = lbGetStoredBoolean("reduced-motion", false);
     lbState.settings.muted = lbGetStoredBoolean("muted", false);
 
+    lbTaskButtons.insertAdjacentHTML("afterend", lbSubscribeLink);
     lbCreateDesktopIcons();
     lbCreateStartMenu();
     lbApplySettings();
