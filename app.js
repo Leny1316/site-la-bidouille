@@ -976,7 +976,7 @@
           ${lbRenderMediaImage(profileImage, `Logo de La Bidouille par ${author}`, "LA BIDOUILLE")}
           <div>
             <h1>LA BIDOUILLE OS</h1>
-            <p><strong>Version 4.1.0 — Édition Atelier de ${lbEscapeHtml(author)}</strong></p>
+            <p><strong>Version ${lbEscapeHtml(lbContent.version || "5.0.1")} — Édition 95 de ${lbEscapeHtml(author)}</strong></p>
             <p>${lbEscapeHtml(lbContent.site?.bio || `Moi, c'est ${author}, fan de rétro-informatique et de bidouille.`)}</p>
           </div>
         </div>
@@ -1005,6 +1005,7 @@
         </div>
         <nav class="lb-legal" aria-label="Informations légales"><a target="_blank" rel="noopener noreferrer" href="confidentialite.html">Politique de confidentialité</a> · <a target="_blank" rel="noopener noreferrer" href="conditions-utilisation.html">Conditions d’utilisation</a></nav><h2>À propos de cette interface</h2>
         <p>Les fenêtres peuvent être déplacées, réduites, agrandies et restaurées depuis la barre des tâches. Un même raccourci ne crée jamais deux fois la même fenêtre.</p>
+        <p>Le logo Windows historique est une référence à Microsoft Windows 95, sans affiliation avec Microsoft. Source : <a href="https://commons.wikimedia.org/wiki/File:Windows_logo_(1992-2001)_(199x200).svg" target="_blank" rel="noopener noreferrer">Microsoft / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (image non modifiée).</p>
       </div>`;
   }
 
