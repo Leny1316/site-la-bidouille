@@ -1,7 +1,7 @@
 window.LB_CONTENT = {
-  "version": "4.1.0",
+  "version": "5.0.0",
   "site": {
-    "wallpaper": "assets/fond-atelier.jpg",
+    "wallpaper": "assets/fond-95.png",
     "contactEmail": "labidouille@atomicmail.io",
     "authorName": "Leny",
     "profileImage": "assets/logo-la-bidouille.png",
@@ -70,6 +70,38 @@ window.LB_CONTENT = {
     }
   ],
   "games": [
+    {
+      "title": "Briques Turbo",
+      "description": "Détruis les circuits de briques avec ta raquette. Trois vies, un objectif : réparer tout le circuit.",
+      "url": "jeux/arcade-95/index.html?game=brick",
+      "image": "assets/jeu-briques95.png",
+      "mode": "embed",
+      "ready": true
+    },
+    {
+      "title": "Météores 95",
+      "description": "Pilote une navette et évite les débris dans un ciel étoilé. Bats ton record de survie.",
+      "url": "jeux/arcade-95/index.html?game=meteor",
+      "image": "assets/jeu-meteores95.png",
+      "mode": "embed",
+      "ready": true
+    },
+    {
+      "title": "Circuit Mémo",
+      "description": "Retrouve les huit paires de composants électroniques. Un jeu de mémoire rapide au clavier ou au toucher.",
+      "url": "jeux/arcade-95/index.html?game=memory",
+      "image": "assets/jeu-memo95.png",
+      "mode": "embed",
+      "ready": true
+    },
+    {
+      "title": "Labyrinthe à puces",
+      "description": "Explore un labyrinthe différent à chaque partie, récupère les cinq puces et trouve la sortie.",
+      "url": "jeux/arcade-95/index.html?game=maze",
+      "image": "assets/jeu-labyrinthe95.png",
+      "mode": "embed",
+      "ready": true
+    },
     {
       "title": "Ping 95",
       "description": "Un jeu de raquettes original créé pour La Bidouille OS. Joue au clavier ou avec les commandes tactiles et marque 7 points avant l'ordinateur.",

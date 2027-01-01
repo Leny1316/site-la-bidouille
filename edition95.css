@@ -1,0 +1,28 @@
+/* La Bidouille OS 5.0 — Edition 95. Identite graphique originale. */
+:root{--lb-gray:#b7c8c9;--lb-light:#dbe5e1;--lb-white:#f4faf5;--lb-shadow:#647e89;--lb-dark-shadow:#152c43;--lb-title-blue:#204b6c;--lb-inactive-blue:#536e82;--lb-desktop-fallback:#102b46;--lb-selection:#245b79;--lb-font:Tahoma,Geneva,Arial,sans-serif}
+#lb-desktop{background-color:#102b46}
+.lb-window,.lb-dialog-window{border-color:#e4eeea #28455c #28455c #e4eeea;box-shadow:4px 5px 0 #07172999}
+.lb-window-titlebar,.lb-dialog-window .lb-window-titlebar{background:#50687c!important;border-left:3px solid #9db8bd}
+.lb-window.lb-is-active .lb-window-titlebar,.lb-dialog-window.lb-is-active .lb-window-titlebar{background:linear-gradient(90deg,#153b62,#246f83)!important;border-left:4px solid #fac973;animation:none}
+.lb-title-text{font-size:13px;letter-spacing:.15px}.lb-window-control{min-width:20px}
+.lb-taskbar{background:linear-gradient(180deg,#c7d7d4,#a7bdc3);border-top:2px solid #e4eeea;box-shadow:0 -3px 0 #11283d}
+.lb-start-button{background:#d5e0dc!important;color:#16344d!important;border-color:#fff #3d5967 #3d5967 #fff!important;padding-inline:9px}
+.lb-start-brand{background:linear-gradient(180deg,#163d59,#2f7981);color:#fce1a5;letter-spacing:1.6px}.lb-start-brand span{color:#d8f3e7}
+.lb-start-item:hover,.lb-start-item:focus-visible,.lb-start-item.lb-submenu-open{background:#245b79!important}
+.lb-icon-graphic{filter:drop-shadow(2px 2px 0 #061a2b)}.lb-icon-label{font-size:12px;line-height:1.18;background:#0e223b88;border-radius:2px}
+.lb-icon:hover .lb-icon-label,.lb-icon:focus-visible .lb-icon-label{background:#28627d}
+.lb-details-view{background:#f1f5ee;color:#192f3e}
+.lb-details-view h1,.lb-details-view h2,.lb-details-view h3,.lb-details-view a,.lb-retro-card h3,.lb-media-card-body h2{color:#16466b}
+.lb-details-view h1{border-bottom:2px solid #82a6a7;padding-bottom:7px;letter-spacing:.2px}
+.lb-info-panel{background:#f4edcc;border-color:#789492 #fff #fff #789492}
+.lb-media-card,.lb-retro-card,.lb-download-row{background:#d7e2de;border-color:#fff #718d94 #718d94 #fff;box-shadow:2px 2px 0 #30526833}
+.lb-media-card .lb-media-frame{border-bottom:2px solid #2b5069}
+.lb-game-grid .lb-media-card{display:flex;flex-direction:column}.lb-game-grid .lb-media-card-body{display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.lb-game-grid .lb-media-card-body .lb-classic-button{margin-top:auto;min-width:94px}
+.lb-classic-button{background:#c9d8d6;color:#173c56}.lb-classic-button:hover{background:#e2eee8}.lb-play-badge{background:#1d5876}
+.lb-boot{background:radial-gradient(ellipse at 75% 40%,#214d64 0,#102943 50%,#08182b 100%)}
+.lb-boot-panel{border-color:#92c2c1;box-shadow:7px 7px 0 #051626,0 0 42px #78c5c025}
+.lb-boot h1{color:#f2f6ea}.lb-boot h1 span{color:#faca6e}.lb-boot-edition{color:#a7e8d9}.lb-boot-kicker{color:#a7d8d4}
+.lb-crt::after{opacity:.55}#profil{background:#d5e0dc;color:#16344d}
+@media(max-width:700px){.lb-icon-label{font-size:11px}.lb-taskbar{gap:3px}.lb-start-button{padding-inline:6px}.lb-window{box-shadow:2px 2px 0 #07172999}.lb-details-view{padding:10px}}
+@media(prefers-reduced-motion:reduce){.lb-window.lb-is-active .lb-window-titlebar{animation:none}}
