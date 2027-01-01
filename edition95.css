@@ -156,3 +156,15 @@
   #lb-os .lb-taskbar .lb-subscribe{grid-row:1;grid-column:3;padding-inline:7px;font-size:12px}
   .lb-feed-toolbar .lb-subscribe{height:40px}
 }
+
+/* Catalogue des consoles */
+.lb-catalog-tools{display:grid;grid-template-columns:1.35fr 1.15fr 1fr}
+.lb-catalog-tools label,.lb-catalog-tools select,.lb-catalog-tools input{min-width:0}
+.lb-console-detail{overflow-wrap:anywhere}
+.lb-console-detail .lb-image-credit,.lb-photo-license{display:block;margin-top:5px;font-size:11px}
+.lb-console-source{display:inline-block;margin-top:12px}
+@media(max-width:700px){
+  .lb-catalog-tools{grid-template-columns:1.3fr 1fr;gap:6px}
+  .lb-catalog-tools label:first-child{grid-column:1/-1}
+  .lb-catalog-tools select,.lb-catalog-tools input{min-height:34px}
+}

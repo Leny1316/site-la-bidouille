@@ -158,7 +158,7 @@
       address: "La Bidouille OS \\ Consoles",
       status: `${lbContent.consoles?.length || 0} console(s) dans le catalogue`,
       view: "consoles",
-      intro: "Un vrai catalogue de machines : photo, date, caractéristiques techniques et consoles contemporaines."
+      intro: "Choisis une console pour découvrir sa photo, ses caractéristiques et les machines de son époque."
     },
     {
       id: "logiciels",
@@ -752,20 +752,35 @@
       </div>`;
   }
 
+  function lbConsoleGeneration(item) {
+    return (item.generation || "").split(" — ")[0];
+  }
+
+  function lbConsoleSearchText(item) {
+    const name = lbNormalizeText(item.name || "");
+    const aliases = name.replace("game boy advance", "gba").replace("game boy color", "gbc")
+      .replace("playstation vita", "ps vita").replace(/playstation (\d)/, "ps$1")
+      .replace("nintendo 64", "n64").replace("super nintendo", "snes")
+      .replace("nintendo entertainment system", "nes").replace("odyssey²", "odyssey 2");
+    return lbNormalizeText([name, aliases, aliases.replaceAll(" ", ""), item.manufacturer, item.release,
+      item.type, item.generation, item.region, item.cpu, item.graphics, item.memory, item.media, item.display, item.sound].join(" "));
+  }
+
   function lbRenderConsoles(app) {
     const consoles = lbContent.consoles || [];
     if (!consoles.length) {
       return `<div class="lb-details-view">${lbRenderManagedEmpty("Catalogue vide", "Le catalogue de consoles est en cours de préparation.")}</div>`;
     }
 
-    const generations = [...new Set(consoles.map((item) => item.generation).filter(Boolean))];
+    const generations = [...new Set(consoles.map(lbConsoleGeneration).filter(Boolean))];
+    const types = [...new Set(consoles.map((item) => item.type).filter(Boolean))];
     return `
       <div class="lb-details-view">
         <h1>Catalogue des consoles</h1>
         <p>${lbEscapeHtml(app.intro || "")}</p>
         <div class="lb-catalog-tools">
           <label>Rechercher
-            <input class="lb-classic-input" type="search" data-lb-console-search placeholder="Exemple : Nintendo, 1994, portable">
+            <input class="lb-classic-input" type="search" data-lb-console-search placeholder="Nintendo, GBA SP, 1994…">
           </label>
           <label>Génération
             <select class="lb-classic-select" data-lb-console-generation>
@@ -773,17 +788,23 @@
               ${generations.map((generation) => `<option value="${lbEscapeHtml(lbNormalizeText(generation))}">${lbEscapeHtml(generation)}</option>`).join("")}
             </select>
           </label>
+          <label>Type
+            <select class="lb-classic-select" data-lb-console-type>
+              <option value="">Tous</option>
+              ${types.map((type) => `<option value="${lbEscapeHtml(type)}">${lbEscapeHtml(type)}</option>`).join("")}
+            </select>
+          </label>
         </div>
-        <p class="lb-catalog-count" data-lb-console-count>${consoles.length} console(s) affichée(s)</p>
+        <p class="lb-catalog-count" data-lb-console-count role="status">${consoles.length} consoles</p>
         <div class="lb-console-grid">
           ${consoles.map((item, index) => `
-            <article class="lb-console-card" data-lb-console-card data-lb-console-searchable="${lbEscapeHtml(lbNormalizeText(Object.values(item).join(" ")))}" data-lb-console-generation-value="${lbEscapeHtml(lbNormalizeText(item.generation || ""))}">
+            <article class="lb-console-card" data-lb-console-card data-lb-console-searchable="${lbEscapeHtml(lbConsoleSearchText(item))}" data-lb-console-type-value="${lbEscapeHtml(item.type || "")}" data-lb-console-generation-value="${lbEscapeHtml(lbNormalizeText(lbConsoleGeneration(item)))}">
               <button class="lb-console-open" type="button" data-lb-console-index="${index}" aria-label="Ouvrir la fiche de ${lbEscapeHtml(item.name)}">
                 ${lbRenderMediaImage(item.image, `Photo de ${item.name}`, "CONSOLE")}
                 <span class="lb-console-card-copy">
                   <strong>${lbEscapeHtml(item.name || "Console sans nom")}</strong>
                   <small>${lbEscapeHtml([item.manufacturer, item.release].filter(Boolean).join(" · "))}</small>
-                  <span>${lbEscapeHtml(item.generation || "Génération non renseignée")}</span>
+                  <span>${lbEscapeHtml([lbConsoleGeneration(item), item.type].filter(Boolean).join(" · "))}</span>
                 </span>
               </button>
             </article>`).join("")}
@@ -811,13 +832,17 @@
       ["Son", item.sound]
     ].filter(([, value]) => value);
     const imageSource = lbSafeUrl(item.imageSource);
+    const license = lbSafeUrl(item.licenseUrl);
+    const source = lbSafeUrl(item.source);
+    const photoLabel = item.photoCredit ? `Photo de ${item.photoCredit} · Wikimedia Commons` : "Source de l’image";
 
     return `
       <div class="lb-details-view lb-console-detail">
         <div class="lb-console-hero">
           <div>
             ${lbRenderMediaImage(item.image, `Photo de ${item.name}`, "CONSOLE")}
-            ${imageSource ? `<a class="lb-image-credit" href="${lbEscapeHtml(imageSource)}" target="_blank" rel="noopener noreferrer">Source de l'image ↗</a>` : ""}
+            ${imageSource ? `<a class="lb-image-credit" href="${lbEscapeHtml(imageSource)}" target="_blank" rel="noopener noreferrer">${lbEscapeHtml(photoLabel)} ↗</a>` : ""}
+            ${item.photoLicense ? `<small class="lb-photo-license">${license ? `<a href="${lbEscapeHtml(license)}" target="_blank" rel="noopener noreferrer">${lbEscapeHtml(item.photoLicense)}</a>` : lbEscapeHtml(item.photoLicense)} · Miniature WebP</small>` : ""}
           </div>
           <div>
             <h1>${lbEscapeHtml(item.name || "Fiche console")}</h1>
@@ -825,6 +850,7 @@
             ${item.contemporaries ? `<div class="lb-info-panel"><strong>À la même époque :</strong><br>${lbEscapeHtml(item.contemporaries)}</div>` : ""}
           </div>
         </div>
+        ${source ? `<a class="lb-console-source" href="${lbEscapeHtml(source)}" target="_blank" rel="noopener noreferrer">Source des caractéristiques ↗</a>` : ""}
         <table class="lb-spec-table">
           <tbody>${specs.map(([label, value]) => `<tr><th scope="row">${lbEscapeHtml(label)}</th><td>${lbEscapeHtml(value)}</td></tr>`).join("")}</tbody>
         </table>
@@ -1877,18 +1903,19 @@
     if (!contentPane) return;
     const query = lbNormalizeText(contentPane.querySelector("[data-lb-console-search]")?.value || "");
     const generation = contentPane.querySelector("[data-lb-console-generation]")?.value || "";
+    const type = contentPane.querySelector("[data-lb-console-type]")?.value || "";
     let visible = 0;
 
     contentPane.querySelectorAll("[data-lb-console-card]").forEach((card) => {
       const matchesText = !query || card.dataset.lbConsoleSearchable.includes(query);
       const matchesGeneration = !generation || card.dataset.lbConsoleGenerationValue === generation;
-      const show = matchesText && matchesGeneration;
+      const show = matchesText && matchesGeneration && (!type || card.dataset.lbConsoleTypeValue === type);
       card.hidden = !show;
       if (show) visible += 1;
     });
 
     const count = contentPane.querySelector("[data-lb-console-count]");
-    if (count) count.textContent = `${visible} console(s) affichée(s)`;
+    if (count) count.textContent = visible ? `${visible} console${visible > 1 ? "s" : ""}` : "Aucune console trouvée. Essaie un autre nom ou élargis les filtres.";
   }
 
   function lbSelectDesktopIcon(appId) {
@@ -2253,7 +2280,7 @@
         return;
       }
 
-      const consoleFilter = event.target.closest("[data-lb-console-generation]");
+      const consoleFilter = event.target.closest("[data-lb-console-generation], [data-lb-console-type]");
       if (consoleFilter) {
         lbFilterConsoleCards(consoleFilter);
         return;
