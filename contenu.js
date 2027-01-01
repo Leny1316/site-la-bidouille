@@ -21,7 +21,7 @@ window.LB_CONTENT = {
       "category": "Émulation",
       "description": "émulateur retrobat Windows mac et linux que j'utilise personnellement et qui et très bien",
       "fileUrl": "https://github.com/RetroBat-Official/retrobat/releases",
-      "image": "https://www.retrobat.org/wp-content/uploads/2026/03/image-768x431.webp",
+      "image": "assets/retrobat-ecran.webp",
       "version": "",
       "size": "8go"
     },
@@ -30,7 +30,7 @@ window.LB_CONTENT = {
       "category": "système d'exploitation",
       "description": "Un seul installateur pour ajouter 12 machines virtuelles à VirtualBox. Installe VirtualBox avant de lancer le fichier EXE. Pour retirer le pack, ouvre Applications installées dans les paramètres Windows et choisis Désinstaller.",
       "fileUrl": "https://mega.nz/file/XxxTnLzS#M_jwJzLrLsYhhSmMXHKkNwxWKNN7_qVITjykonDw9bQ",
-      "image": "assets/1797438532605-images.png",
+      "image": "assets/win9x-virtualbox.webp",
       "version": "3.2",
       "size": "136 Mo"
     },
@@ -39,7 +39,7 @@ window.LB_CONTENT = {
       "category": "Virtualisation",
       "description": "VirtualBox est un logiciel gratuit qui permet de créer et d'utiliser des machines virtuelles directement sur ton ordinateur. Idéal pour redécouvrir les anciennes versions de Windows, tester Linux ou faire fonctionner d'anciens logiciels sans modifier ton système principal. Il est indispensable pour utiliser les packs de machines virtuelles proposés sur La Bidouille.",
       "fileUrl": "https://virtualbox.org/",
-      "image": "assets/1797438969423-telecharge.png",
+      "image": "assets/virtualbox-cube.webp",
       "version": "7.2.24",
       "size": "170 Mo"
     },

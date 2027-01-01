@@ -94,3 +94,12 @@
   .lb-icon-label{max-width:100%;font-size:11px;background:#102339cd}
   .lb-icon-graphic,.lb-icon-graphic img{width:32px;height:32px}
 }
+
+/* Vignettes des téléchargements */
+.lb-download-row{grid-template-columns:80px minmax(0,1fr) auto}
+.lb-download-row > .lb-media-frame:not(.lb-media-load-error){border:0;background:transparent;overflow:visible}
+.lb-download-row > .lb-media-frame:not(.lb-media-load-error) .lb-media-fallback{visibility:hidden}
+.lb-download-row .lb-media-image{background:transparent;filter:drop-shadow(1px 2px 1px #11283d50)}
+@media(max-width:700px){
+  .lb-download-row{grid-template-columns:clamp(54px,17vw,72px) minmax(0,1fr)}
+}
